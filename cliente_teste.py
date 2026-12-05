@@ -25,7 +25,9 @@ async def main() -> dict:
             return {
                 "tools": nomes,
                 "criar_resultado": json.loads(criar.content[0].text),
-                "listar_resultado": json.loads(listar.content[0].text),
+                "listar_resultado": [
+                    json.loads(item.text) for item in listar.content
+                ],
             }
 
 
